@@ -1,0 +1,119 @@
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;}
+body{
+  background:var(--papper);color:var(--text);
+  font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  display:flex;flex-direction:column;
+  touch-action:manipulation;overscroll-behavior:none;
+  -webkit-text-size-adjust:100%;
+}
+
+/* ---------- HUD ---------- */
+.hud{padding:10px 14px 4px;flex:0 0 auto;}
+.hud-rad{display:flex;align-items:center;gap:10px;padding-left:92px;}
+.hud-niva{font-weight:700;font-size:18px;color:var(--mork);}
+.hud-upg{font-size:17px;opacity:.8;}
+.hud-stjarnor{margin-left:auto;font-size:19px;font-weight:700;color:#a97c12;}
+.hud-knapp{
+  min-width:48px;min-height:48px;border-radius:14px;border:2px solid #cbbfa4;
+  background:var(--kort);font-size:20px;line-height:1;cursor:pointer;
+}
+.hud-knapp:focus-visible,.play:focus-visible,.vagn:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+
+/* ---------- spelplan ---------- */
+main{
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+  gap:clamp(8px,1.6vh,18px);padding:6px 18px 14px;
+}
+.fragrad{
+  margin:0;text-align:center;font-size:clamp(20px,2.6vh,30px);font-weight:700;
+  color:var(--mork);
+}
+
+/* tåget */
+.tag{
+  flex:0 0 auto;min-height:clamp(84px,13vh,132px);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:8px;padding:10px 12px;border-radius:18px;
+  border:3px dashed #cbbfa4;background:rgba(255,255,255,.45);
+}
+.tag .lok{font-size:clamp(26px,3.6vh,40px);line-height:1;}
+.vagn{
+  font-family:inherit;font-size:clamp(19px,2.6vh,30px);font-weight:700;
+  padding:10px 16px;min-height:48px;border-radius:14px;
+  background:#fff;border:3px solid var(--accent);color:var(--mork);
+  cursor:pointer;box-shadow:0 2px 0 #b9d6cf;
+}
+.vagn.ny{animation:pa 220ms ease-out;}
+.vagn.skaka{animation:skaka 260ms;}
+.tom{opacity:.45;font-size:clamp(17px,2.2vh,24px);}
+
+/* lådan med ord */
+.ladan{
+  flex:1 1 auto;min-height:0;overflow:auto;
+  display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;
+  gap:10px;padding:12px;border-radius:18px;background:#efe7d4;
+}
+.ordknapp{
+  font-family:inherit;font-size:clamp(19px,2.6vh,30px);font-weight:700;
+  padding:12px 18px;min-height:52px;min-width:56px;border-radius:14px;
+  background:var(--kort);border:3px solid #cbbfa4;color:var(--text);
+  cursor:pointer;box-shadow:0 2px 0 #d8ccb2;
+}
+.ordknapp:active{transform:translateY(2px);box-shadow:none;}
+.ordknapp.puls{animation:puls 1s ease-in-out infinite;border-color:var(--stjarna);background:#fff7dd;}
+
+.svar{
+  margin:0;text-align:center;font-size:clamp(17px,2.2vh,24px);
+  min-height:1.4em;color:var(--mork);
+}
+.svar.fel{color:var(--fel);}
+
+@keyframes pa{from{transform:translateY(14px);opacity:0;}to{transform:none;opacity:1;}}
+@keyframes skaka{0%,100%{transform:none;}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(232,181,58,.0);}50%{box-shadow:0 0 0 8px rgba(232,181,58,.45);}}
+@media (prefers-reduced-motion:reduce){
+  .vagn.ny,.vagn.skaka,.ordknapp.puls{animation:none;}
+  .ordknapp.puls{border-color:var(--stjarna);background:#fff7dd;}
+}
+
+/* ---------- skärmar ---------- */
+.skarm{
+  position:fixed;inset:0;z-index:20;background:var(--papper);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  overflow:auto;
+}
+.start-lada{max-width:620px;width:100%;text-align:center;}
+.start-kott{width:clamp(74px,12vh,116px);margin:0 auto 6px;}
+.start-kott svg{width:100%;height:auto;display:block;}
+h1,h2{margin:0 0 6px;font-size:clamp(26px,4.4vh,40px);color:var(--mork);}
+.underrubrik{margin:0 0 18px;font-size:clamp(17px,2.4vh,22px);}
+.play{
+  font-family:inherit;font-size:clamp(20px,2.8vh,26px);font-weight:700;
+  padding:16px 44px;min-height:56px;border-radius:18px;border:none;
+  background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--mork);
+}
+.play:active{transform:translateY(3px);box-shadow:none;}
+.vuxen{margin-top:22px;text-align:left;font-size:15px;line-height:1.45;color:#4a4a4a;}
+.vuxen summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;}
+.vuxen p{margin:8px 0;}
+.lgr22{font-style:italic;}
+.version{font-size:13px;opacity:.7;}
+.slutstjarnor{font-size:clamp(22px,3vh,30px);font-weight:700;color:#a97c12;margin:0 0 16px;}
+
+/* mobil */
+@media (max-width:520px){
+  .hud-rad{padding-left:88px;gap:6px;}
+  .hud-niva{font-size:16px;}
+  main{padding:4px 10px 10px;}
+  .tag{padding:8px;gap:6px;}
+  .vagn{padding:9px 12px;}
+  .ladan{padding:8px;gap:8px;}
+}
+/* låg höjd (iPad landskap) */
+@media (max-height:640px){
+  .start-kott{width:64px;}
+  h1{font-size:26px;}
+  .underrubrik{margin-bottom:10px;}
+}

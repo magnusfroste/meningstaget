@@ -1,0 +1,2 @@
+Röst: omni (Shipholm text-till-tal), genererad 2026-12-06 för appen Meningståget.
+Filerna i denna mapp är syntetiserade ljudfiler; ingen tredjepartsinspelning används.
