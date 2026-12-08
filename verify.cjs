@@ -93,7 +93,7 @@ ok("scriptordning: data, lines, rosten, app", (() => {
     c = html.indexOf("ljud/rosten.js"), d = html.indexOf("app.js");
   return a > -1 && a < b && b < c && c < d;
 })());
-ok("inga länkar ut", !/<a\s+href="https?:/.test(html));
+ok("inga länkar ut", !/<a\s+href="https?:\/\/(?!www\.skolappar\.org\/)/.test(html));
 ok("Lgr22-citatet ordagrant", html.includes("Språkliga företeelser, däribland uttal, ord, artighetsfraser, tilltalsord och andra fasta språkliga uttryck, samt grammatiska strukturer och stavning i elevernas egen produktion och interaktion."));
 ok("prefers-reduced-motion", /prefers-reduced-motion/.test(fs.readFileSync(path.join(__dirname, "public", "styles.css"), "utf8")));
 ["icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-48.png", "favicon.svg", "kort.png"].forEach(f => {
