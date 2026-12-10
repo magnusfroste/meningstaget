@@ -69,6 +69,7 @@ main{
   min-height:1.4em;color:var(--mork);
 }
 .svar.fel{color:var(--fel);}
+.nastarad{flex:0 0 auto;display:flex;justify-content:center;}
 
 @keyframes pa{from{transform:translateY(14px);opacity:0;}to{transform:none;opacity:1;}}
 @keyframes skaka{0%,100%{transform:none;}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}

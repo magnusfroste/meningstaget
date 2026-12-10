@@ -21,7 +21,7 @@
   var els = {};
   ["startskarm", "spela", "hudniva", "hudupg", "hudstjarnor", "fragrad", "tag", "ladan", "svar",
    "nivaklar", "niva-titel", "niva-stjarnor", "niva-vidare", "niva-kott",
-   "slutskarm", "slut-stjarnor", "spela-igen", "slut-kott", "ljudknapp", "hjalpknapp"].forEach(function (id) {
+   "slutskarm", "slut-stjarnor", "spela-igen", "slut-kott", "ljudknapp", "hjalpknapp", "nastarad", "nasta"].forEach(function (id) {
     els[id] = document.getElementById(id);
   });
 
@@ -93,6 +93,7 @@
     els.svar.hidden = true;
     els.svar.textContent = "";
     els.svar.className = "svar";
+    els.nastarad.hidden = true;
     els.hudupg.textContent = (S.i + 1) + "/" + lista.length;
     els.hudstjarnor.textContent = S.stjarnor + " ★";
     ritaTag();
@@ -170,12 +171,22 @@
     sag(S.uppgift.forklaring);
     event("round_done", Math.round((S.i + 1) / uppgifterFor(S.niva).length * 100));
     S.lage = "vila";
-    setTimeout(function () {
-      S.lage = "spela";
-      S.i++;
-      if (S.i >= uppgifterFor(S.niva).length) nivaKlar();
-      else visaUppgift();
-    }, 1900);
+    visaNasta();
+  }
+
+  /* Nästa: rösten får läsa klart förklaringen tills eleven trycker. Ingen klocka går vidare. */
+  function visaNasta() {
+    els.nastarad.hidden = false;
+    els.nasta.scrollIntoView({ block: "nearest" });
+  }
+
+  function nasta() {
+    if (S.lage !== "vila") return;
+    els.nastarad.hidden = true;
+    S.lage = "spela";
+    S.i++;
+    if (S.i >= uppgifterFor(S.niva).length) nivaKlar();
+    else visaUppgift();
   }
 
   function nivaKlar() {
@@ -211,6 +222,7 @@
     event("round_start", 1);
     starta();
   });
+  els.nasta.addEventListener("click", nasta);
   els["niva-vidare"].addEventListener("click", function () {
     if (S.niva >= 3) { slut(); return; }
     startaNiva(S.niva + 1);
